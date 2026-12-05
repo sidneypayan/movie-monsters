@@ -772,7 +772,7 @@ async function seed() {
           excerpt: article.excerpt.en,
           content: article.content.en as any,
           featured: article.featured,
-          status: article.status as any,
+          _status: article.status as any,
           publishedDate: article.publishedDate,
           category: categoryId as any,
           author: authorId as any,

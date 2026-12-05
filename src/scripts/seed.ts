@@ -212,7 +212,7 @@ async function seed() {
         excerpt: 'Découvrez l\'histoire fascinante du comte Dracula, de Bram Stoker aux adaptations cinématographiques qui ont marqué l\'histoire du cinéma d\'horreur.',
         category: categoryId,
         author: authorId,
-        status: 'published',
+        _status: 'published',
         publishedDate: new Date().toISOString(),
         content: {
           root: {

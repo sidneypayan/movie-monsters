@@ -13,7 +13,7 @@ export default async function HomePage() {
   const { docs: allArticles } = await payload.find({
     collection: 'articles',
     where: {
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
     },
     locale: 'fr',
     limit: 12,
@@ -31,7 +31,7 @@ export default async function HomePage() {
   const { docs: allDossiers } = await payload.find({
     collection: 'dossiers',
     where: {
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
     },
     locale: 'fr',
     limit: 6,

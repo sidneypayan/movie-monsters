@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const whereClause: Where = {
     and: [
       {
-        status: { equals: 'published' },
+        _status: { equals: 'published' },
       },
       {
         or: [

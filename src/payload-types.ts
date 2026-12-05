@@ -221,7 +221,6 @@ export interface Article {
    */
   excerpt?: string | null;
   category: number | Category;
-  status: 'draft' | 'published';
   publishedDate: string;
   author: number | User;
   featuredImage?: (number | null) | Media;
@@ -259,6 +258,7 @@ export interface Article {
   metaImage?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -293,7 +293,6 @@ export interface Dossier {
    */
   excerpt?: string | null;
   category: number | Category;
-  status: 'draft' | 'published';
   publishedDate: string;
   author: number | User;
   featuredImage?: (number | null) | Media;
@@ -331,6 +330,7 @@ export interface Dossier {
   metaImage?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -554,7 +554,6 @@ export interface ArticlesSelect<T extends boolean = true> {
   slug?: T;
   excerpt?: T;
   category?: T;
-  status?: T;
   publishedDate?: T;
   author?: T;
   featuredImage?: T;
@@ -566,6 +565,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   metaImage?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -576,7 +576,6 @@ export interface DossiersSelect<T extends boolean = true> {
   slug?: T;
   excerpt?: T;
   category?: T;
-  status?: T;
   publishedDate?: T;
   author?: T;
   featuredImage?: T;
@@ -588,6 +587,7 @@ export interface DossiersSelect<T extends boolean = true> {
   metaImage?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

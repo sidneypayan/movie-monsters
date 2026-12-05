@@ -22,7 +22,7 @@ export default async function ArticlePage({ slug, isPreview }: ArticlePageProps)
   // Fetch the article — skip status filter in preview mode
   const where: Where = { slug: { equals: slug } }
   if (!isPreview) {
-    where.status = { equals: 'published' }
+    where._status = { equals: 'published' }
   }
 
   const { docs: articles } = await payload.find({
@@ -56,7 +56,7 @@ export default async function ArticlePage({ slug, isPreview }: ArticlePageProps)
     collection: 'articles',
     where: {
       category: { equals: category?.id },
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
       id: { not_equals: article.id },
     },
     locale: 'fr',

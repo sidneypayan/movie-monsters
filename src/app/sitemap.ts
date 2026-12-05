@@ -9,7 +9,7 @@ export const revalidate = 3600
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
 
-  const published = { status: { equals: 'published' } } as const
+  const published = { _status: { equals: 'published' } } as const
   const [articles, dossiers, categories] = await Promise.all([
     payload.find({ collection: 'articles', where: published, locale: 'fr', limit: 5000, depth: 0, select: { slug: true, updatedAt: true } }),
     payload.find({ collection: 'dossiers', where: published, locale: 'fr', limit: 5000, depth: 0, select: { slug: true, updatedAt: true } }),

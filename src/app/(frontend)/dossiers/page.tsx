@@ -20,7 +20,7 @@ export default async function FrontendDossiersPage() {
   const { docs: dossiers } = await payload.find({
     collection: 'dossiers',
     where: {
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
     },
     locale: 'fr',
     limit: 50,

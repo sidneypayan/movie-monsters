@@ -89,18 +89,24 @@ export const Articles: CollectionConfig = {
           : '',
     },
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'author', 'publishedDate', 'status'],
+    defaultColumns: ['title', 'category', 'author', 'publishedDate', '_status'],
     preview: (doc, { locale }) => {
       const slug = doc?.slug
       if (!slug) return ''
       return `/api/preview?collection=articles&slug=${slug}&locale=${locale}&secret=${process.env.PAYLOAD_PREVIEW_SECRET}`
     },
   },
+  versions: {
+    drafts: {
+      autosave: { interval: 1500 },
+    },
+    maxPerDoc: 50,
+  },
   access: {
     read: ({ req: { user } }) => {
       // Public can only see published articles
       if (!user) {
-        return { status: { equals: 'published' } }
+        return { _status: { equals: 'published' } }
       }
       return true
     },
@@ -167,20 +173,6 @@ export const Articles: CollectionConfig = {
                       relationTo: 'categories',
                       required: true,
                       hasMany: false,
-                      admin: {
-                        width: '33%',
-                      },
-                    },
-                    {
-                      name: 'status',
-                      type: 'select',
-                      label: { en: 'Status', fr: 'Statut' },
-                      options: [
-                        { label: { en: 'Draft', fr: 'Brouillon' }, value: 'draft' },
-                        { label: { en: 'Published', fr: 'Publié' }, value: 'published' },
-                      ],
-                      defaultValue: 'draft',
-                      required: true,
                       admin: {
                         width: '33%',
                       },
@@ -401,6 +393,11 @@ export const Articles: CollectionConfig = {
           if (firstSentence) {
             data.excerpt = firstSentence
           }
+        }
+
+        // First publication: stamp the publication date if none was chosen
+        if (data._status === 'published' && !data.publishedDate) {
+          data.publishedDate = new Date().toISOString()
         }
 
         return data

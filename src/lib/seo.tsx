@@ -37,7 +37,7 @@ export const getPublishedPost = cache(async (collection: PostCollection, slug: s
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection,
-    where: { slug: { equals: slug }, status: { equals: 'published' } },
+    where: { slug: { equals: slug }, _status: { equals: 'published' } },
     locale: 'fr',
     limit: 1,
     depth: 1,

@@ -21,7 +21,7 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
   // Fetch the dossier — skip status filter in preview mode
   const where: Where = { slug: { equals: slug } }
   if (!isPreview) {
-    where.status = { equals: 'published' }
+    where._status = { equals: 'published' }
   }
 
   const { docs: dossiers } = await payload.find({
@@ -55,7 +55,7 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
     collection: 'dossiers',
     where: {
       category: { equals: category?.id },
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
       id: { not_equals: dossier.id },
     },
     locale: 'fr',

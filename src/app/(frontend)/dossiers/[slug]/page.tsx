@@ -38,7 +38,7 @@ export async function generateStaticParams() {
   const { docs: dossiers } = await payload.find({
     collection: 'dossiers',
     where: {
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
     },
     locale: 'fr',
     limit: 1000,

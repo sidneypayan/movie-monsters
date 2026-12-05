@@ -33,7 +33,7 @@ export default async function CategoryPage({ slug }: CategoryPageProps) {
     collection: 'articles',
     where: {
       category: { equals: category.id },
-      status: { equals: 'published' },
+      _status: { equals: 'published' },
     },
     locale: 'fr',
     sort: '-publishedDate',

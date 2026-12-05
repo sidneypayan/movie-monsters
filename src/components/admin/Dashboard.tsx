@@ -7,9 +7,9 @@ import Link from 'next/link'
  */
 export default async function Dashboard({ payload }: { payload: Payload }) {
   const [published, drafts, dossiers, subscribers, stats, recent] = await Promise.all([
-    payload.count({ collection: 'articles', where: { status: { equals: 'published' } } }),
-    payload.count({ collection: 'articles', where: { status: { equals: 'draft' } } }),
-    payload.count({ collection: 'dossiers', where: { status: { equals: 'published' } } }),
+    payload.count({ collection: 'articles', where: { _status: { equals: 'published' } } }),
+    payload.count({ collection: 'articles', where: { _status: { equals: 'draft' } } }),
+    payload.count({ collection: 'dossiers', where: { _status: { equals: 'published' } } }),
     payload.count({ collection: 'newsletter', where: { status: { equals: 'subscribed' } } }),
     payload.findGlobal({ slug: 'site-stats', depth: 0 }),
     payload.find({
@@ -18,7 +18,7 @@ export default async function Dashboard({ payload }: { payload: Payload }) {
       limit: 5,
       depth: 0,
       locale: 'fr',
-      select: { title: true, status: true, updatedAt: true, slug: true },
+      select: { title: true, _status: true, updatedAt: true, slug: true },
     }),
   ])
 
@@ -72,8 +72,8 @@ export default async function Dashboard({ payload }: { payload: Payload }) {
             {recent.docs.map((doc) => (
               <li key={doc.id}>
                 <Link href={`/admin/collections/articles/${doc.id}`}>{doc.title || 'Sans titre'}</Link>
-                <span className={`mm-dash__status mm-dash__status--${doc.status}`}>
-                  {doc.status === 'published' ? 'Publié' : 'Brouillon'}
+                <span className={`mm-dash__status mm-dash__status--${doc._status}`}>
+                  {doc._status === 'published' ? 'Publié' : 'Brouillon'}
                 </span>
                 <span className="mm-dash__date">{formatDate(doc.updatedAt)}</span>
               </li>

@@ -72,6 +72,13 @@ Payload localization is configured with a single locale (`fr`, no fallback). Fie
 
 **Routes**: no locale prefix — `/articles/{slug}`, `/dossiers/{slug}`, `/category/{slug}`, `/books`, `/about`. Old `/fr/*` and `/en/*` URLs are permanently redirected in `next.config.mjs`.
 
+### Drafts & versions (Articles, Dossiers)
+`versions.drafts` is enabled (autosave, 50 versions per doc). Publication state is Payload's built-in `_status` ('draft' | 'published'), **not** a custom field.
+- Public queries filter `_status: { equals: 'published' }`; preview mode uses `draft: true`.
+- ⚠️ `payload.update()` on an article/dossier without `_status: 'published'` (and without `draft: true`) **unpublishes it**. Always pass `_status` in scripts.
+- `publishedDate` is set automatically on first publication if empty.
+- Scheduled publishing is NOT enabled: it needs a job runner (Vercel cron), and Hobby crons run once a day.
+
 ### Auto-generated Fields in Articles & Dossiers
 
 **beforeChange hooks** automatically generate:
