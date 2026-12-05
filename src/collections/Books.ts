@@ -7,6 +7,8 @@ export const Books: CollectionConfig = {
     plural: { en: 'Books', fr: 'Livres' },
   },
   admin: {
+    group: { en: 'Content', fr: 'Contenu' },
+    listSearchableFields: ['title'],
     useAsTitle: 'title',
     defaultColumns: ['title', 'publicationDate', 'order'],
   },

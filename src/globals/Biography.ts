@@ -4,6 +4,9 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 export const Biography: GlobalConfig = {
   slug: 'biography',
   label: { en: 'Biography', fr: 'Biographie' },
+  admin: {
+    group: { en: 'Site', fr: 'Site' },
+  },
   access: {
     read: () => true, // Public
     update: ({ req: { user } }) => !!user,

@@ -6,6 +6,9 @@ export async function GET(request: NextRequest) {
   const draft = await draftMode()
   draft.disable()
 
-  const redirectPath = request.nextUrl.searchParams.get('redirect') || '/'
+  // Only same-site paths: "/foo" is fine, "//evil.com" or "https://evil.com" are not (open redirect)
+  const requested = request.nextUrl.searchParams.get('redirect') || '/'
+  const isSafePath = /^\/(?![/\\])/.test(requested)
+  const redirectPath = isSafePath ? requested : '/'
   redirect(redirectPath)
 }

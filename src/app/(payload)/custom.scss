@@ -22,3 +22,191 @@
   max-height: calc(var(--base) * 10) !important;
   width: calc(var(--base) * 10) !important;
 }
+
+/* ------------------------------------------------------------------
+   Movie Monsters branding (admin.components.graphics + beforeDashboard)
+   Uses Payload's theme variables so it works in light and dark mode.
+   ------------------------------------------------------------------ */
+$mm-red: #dc2626;
+
+.mm-admin-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  &__movie {
+    font-size: 1.6rem;
+    color: var(--theme-elevation-800);
+  }
+
+  &__monsters {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: $mm-red;
+    text-shadow: 0 0 18px rgba(220, 38, 38, 0.35);
+  }
+
+  &__tagline {
+    margin-top: 0.6rem;
+    font-family: inherit;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--theme-elevation-500);
+  }
+}
+
+.mm-admin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(220, 38, 38, 0.55);
+  border-radius: 6px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: $mm-red;
+}
+
+.mm-dash {
+  margin-bottom: calc(var(--base) * 2);
+  padding: calc(var(--base) * 1.5);
+  border: 1px solid var(--theme-elevation-150);
+  border-left: 4px solid $mm-red;
+  border-radius: var(--style-radius-m);
+  background: var(--theme-elevation-50);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base);
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  &__subtitle {
+    margin: 0.25rem 0 0;
+    color: var(--theme-elevation-500);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--base) / 2);
+  }
+
+  &__btn {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--theme-elevation-250);
+    border-radius: var(--style-radius-s);
+    color: var(--theme-elevation-800);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:hover {
+      border-color: $mm-red;
+    }
+
+    &--primary {
+      background: $mm-red;
+      border-color: $mm-red;
+      color: #fff;
+
+      &:hover {
+        background: darken($mm-red, 8%);
+      }
+    }
+  }
+
+  &__figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--base);
+    margin-top: calc(var(--base) * 1.5);
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    padding: var(--base);
+    border-radius: var(--style-radius-s);
+    background: var(--theme-elevation-0);
+    border: 1px solid var(--theme-elevation-100);
+  }
+
+  &__figure-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  &__figure-label {
+    font-size: 0.8rem;
+    color: var(--theme-elevation-500);
+  }
+
+  &__recent {
+    margin-top: calc(var(--base) * 1.5);
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      gap: var(--base);
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--theme-elevation-100);
+
+      a {
+        flex: 1;
+        color: var(--theme-elevation-800);
+        text-decoration: none;
+
+        &:hover {
+          color: $mm-red;
+        }
+      }
+    }
+  }
+
+  &__recent-title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  &__status {
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+
+    &--published {
+      background: var(--theme-success-100);
+      color: var(--theme-success-750);
+    }
+
+    &--draft {
+      background: var(--theme-warning-100);
+      color: var(--theme-warning-750);
+    }
+  }
+
+  &__date {
+    font-size: 0.8rem;
+    color: var(--theme-elevation-500);
+    white-space: nowrap;
+  }
+}

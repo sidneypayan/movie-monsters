@@ -16,6 +16,9 @@ export const Media: CollectionConfig = {
     plural: { en: 'Media', fr: 'Médias' },
   },
   admin: {
+    group: { en: 'Media', fr: 'Médias' },
+    defaultColumns: ['filename', 'alt', 'updatedAt'],
+    listSearchableFields: ['filename', 'alt', 'caption'],
     pagination: {
       defaultLimit: 100,
       limits: [50, 100],

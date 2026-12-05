@@ -27,6 +27,25 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: '— Movie Monsters',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }],
+    },
+    components: {
+      graphics: {
+        Logo: '/components/admin/Logo',
+        Icon: '/components/admin/Icon',
+      },
+      beforeDashboard: ['/components/admin/Dashboard'],
+    },
+    // Live Preview panel (enabled per collection in Articles/Dossiers admin.livePreview)
+    livePreview: {
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
+        { label: 'Tablette', name: 'tablet', width: 820, height: 1180 },
+        { label: 'Ordinateur', name: 'desktop', width: 1440, height: 900 },
+      ],
+    },
   },
   collections: [Users, Media, Articles, Dossiers, Categories, Books, Newsletter],
   globals: [Biography, SiteStats],

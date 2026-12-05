@@ -80,6 +80,14 @@ export const Articles: CollectionConfig = {
     plural: { en: 'Articles', fr: 'Articles' },
   },
   admin: {
+    group: { en: 'Content', fr: 'Contenu' },
+    listSearchableFields: ['title', 'slug', 'excerpt'],
+    livePreview: {
+      url: ({ data }) =>
+        data?.slug
+          ? `/api/preview?collection=articles&slug=${data.slug}&secret=${process.env.PAYLOAD_PREVIEW_SECRET}`
+          : '',
+    },
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'author', 'publishedDate', 'status'],
     preview: (doc, { locale }) => {

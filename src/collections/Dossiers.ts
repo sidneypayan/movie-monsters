@@ -76,6 +76,14 @@ export const Dossiers: CollectionConfig = {
     plural: { en: 'Dossiers', fr: 'Dossiers' },
   },
   admin: {
+    group: { en: 'Content', fr: 'Contenu' },
+    listSearchableFields: ['title', 'slug', 'excerpt'],
+    livePreview: {
+      url: ({ data }) =>
+        data?.slug
+          ? `/api/preview?collection=dossiers&slug=${data.slug}&secret=${process.env.PAYLOAD_PREVIEW_SECRET}`
+          : '',
+    },
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'author', 'publishedDate', 'status'],
     preview: (doc, { locale }) => {

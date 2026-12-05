@@ -3,6 +3,9 @@ import type { GlobalConfig } from 'payload'
 export const SiteStats: GlobalConfig = {
   slug: 'site-stats',
   label: { en: 'Site Statistics', fr: 'Statistiques du site' },
+  admin: {
+    group: { en: 'Site', fr: 'Site' },
+  },
   access: {
     read: () => true, // Public - anyone can read the stats
     // Admins only: the public counter goes through /api/visitor-count (Local API, overrideAccess)

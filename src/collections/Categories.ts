@@ -7,6 +7,8 @@ export const Categories: CollectionConfig = {
     plural: { en: 'Categories', fr: 'Catégories' },
   },
   admin: {
+    group: { en: 'Content', fr: 'Contenu' },
+    listSearchableFields: ['name', 'slug'],
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'updatedAt'],
   },

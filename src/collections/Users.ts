@@ -7,6 +7,8 @@ export const Users: CollectionConfig = {
     plural: { en: 'Users', fr: 'Utilisateurs' },
   },
   admin: {
+    group: { en: 'Administration', fr: 'Administration' },
+    listSearchableFields: ['name', 'email'],
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'roles'],
   },

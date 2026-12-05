@@ -15,12 +15,14 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation dotenv -e .env -- tsx ./src/scripts/seed.ts",
     "compress-media": "cross-env NODE_OPTIONS=--no-deprecation dotenv -e .env -- tsx ./src/scripts/compress-media.ts",
+    "reset-password": "cross-env NODE_OPTIONS=--no-deprecation dotenv -e .env -- tsx ./src/scripts/reset-password.ts",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --no-experimental-strip-types\" pnpm exec playwright test",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.69.0",
+    "@payloadcms/live-preview-react": "3.69.0",
     "@payloadcms/next": "3.69.0",
     "@payloadcms/plugin-cloud-storage": "3.69.0",
     "@payloadcms/richtext-lexical": "3.69.0",

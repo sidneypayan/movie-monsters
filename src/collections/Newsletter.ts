@@ -7,9 +7,10 @@ export const Newsletter: CollectionConfig = {
     plural: { en: 'Subscribers', fr: 'Abonnés' },
   },
   admin: {
+    group: { en: 'Marketing', fr: 'Marketing' },
+    listSearchableFields: ['email'],
     useAsTitle: 'email',
     defaultColumns: ['email', 'status', 'subscribedAt'],
-    group: 'Marketing',
   },
   access: {
     read: ({ req: { user } }) => !!user,

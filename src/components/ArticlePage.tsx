@@ -6,6 +6,7 @@ import Link from 'next/link'
 import RichText from '@/components/RichText'
 import ShareButtons from '@/components/ShareButtons'
 import PreviewBanner from '@/components/PreviewBanner'
+import RefreshRouteOnSave from '@/components/RefreshRouteOnSave'
 
 import ArticleCard from '@/components/ArticleCard'
 import type { Article } from '@/payload-types'
@@ -66,6 +67,7 @@ export default async function ArticlePage({ slug, isPreview }: ArticlePageProps)
   return (
     <article className="bg-dark-bg min-h-screen">
       {isPreview && <PreviewBanner />}
+      {isPreview && <RefreshRouteOnSave />}
       {/* Article Header */}
       <header className="relative pt-32 pb-20">
         <div className="container mx-auto px-4 relative z-10 max-w-4xl">
