@@ -13,7 +13,8 @@ export const Newsletter: CollectionConfig = {
   },
   access: {
     read: ({ req: { user } }) => !!user,
-    create: () => true, // Allow public subscription
+    // Admins only: public sign-ups go through /api/newsletter/subscribe (validated, Local API)
+    create: ({ req: { user } }) => !!user,
     update: ({ req: { user } }) => !!user,
     delete: ({ req: { user } }) => !!user,
   },

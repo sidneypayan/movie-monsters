@@ -59,8 +59,8 @@ Ajoutez ces variables à votre fichier `.env` :
 
 ```env
 # Base de données (existant)
-DATABASE_URL=postgresql://postgres:ZpyRHvLfTllFm6yb@db.mnkqpyslcmtxihseefuf.supabase.co:5432/postgres
-PAYLOAD_SECRET=2fcb46ee1536a2366ad2e5b2
+DATABASE_URL=postgresql://postgres:<mot-de-passe>@db.<projet>.supabase.co:5432/postgres
+PAYLOAD_SECRET=<secret>
 
 # Cloudflare R2
 CLOUDFLARE_R2_ACCOUNT_ID=<votre_account_id>
@@ -93,7 +93,7 @@ CLOUDFLARE_R2_PUBLIC_URL=https://pub-xxxxxxxxxxxx.r2.dev
 | Variable | Valeur | Environnement |
 |----------|--------|---------------|
 | `DATABASE_URL` | `postgresql://postgres:xxx@db.xxx.supabase.co:6543/postgres?pgbouncer=true` | Production, Preview |
-| `PAYLOAD_SECRET` | `2fcb46ee1536a2366ad2e5b2` | Production, Preview |
+| `PAYLOAD_SECRET` | `<secret>` | Production, Preview |
 | `CLOUDFLARE_R2_ACCOUNT_ID` | Votre Account ID | Production, Preview |
 | `CLOUDFLARE_R2_ACCESS_KEY_ID` | Votre Access Key | Production, Preview |
 | `CLOUDFLARE_R2_SECRET_ACCESS_KEY` | Votre Secret Key | Production, Preview |

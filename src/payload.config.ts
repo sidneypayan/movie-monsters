@@ -39,6 +39,9 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    // Never auto-sync the schema in dev: local dev uses the production database.
+    // Schema changes go through migrations only (see MIGRATIONS.md).
+    push: false,
   }),
   sharp,
 

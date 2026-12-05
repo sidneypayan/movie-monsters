@@ -5,7 +5,8 @@ export const SiteStats: GlobalConfig = {
   label: { en: 'Site Statistics', fr: 'Statistiques du site' },
   access: {
     read: () => true, // Public - anyone can read the stats
-    update: () => true, // Allow API to update (we'll secure via API route)
+    // Admins only: the public counter goes through /api/visitor-count (Local API, overrideAccess)
+    update: ({ req: { user } }) => !!user,
   },
   fields: [
     {

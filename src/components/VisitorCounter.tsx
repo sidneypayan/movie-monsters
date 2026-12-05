@@ -13,10 +13,12 @@ export default function VisitorCounter({ className = '' }: VisitorCounterProps) 
   useEffect(() => {
     const incrementAndFetch = async () => {
       try {
-        // Increment the counter
+        // Count one visit per browser session; reloads and returns only read the count
+        const counted = sessionStorage.getItem('mm-visit-counted') === '1'
         const response = await fetch('/api/visitor-count', {
-          method: 'POST',
+          method: counted ? 'GET' : 'POST',
         })
+        if (response.ok && !counted) sessionStorage.setItem('mm-visit-counted', '1')
 
         if (response.ok) {
           const data = await response.json()

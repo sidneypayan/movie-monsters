@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState('')
+  const [website, setWebsite] = useState('') // honeypot, hidden from humans
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState('')
 
@@ -15,7 +16,7 @@ export default function NewsletterSignup() {
       const response = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, locale: 'fr' }),
+        body: JSON.stringify({ email, website }),
       })
 
       const data = await response.json()
@@ -36,6 +37,17 @@ export default function NewsletterSignup() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
+      {/* Honeypot: invisible to visitors, filled in by spam bots */}
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] w-px h-px opacity-0"
+      />
       <input
         type="email"
         value={email}
