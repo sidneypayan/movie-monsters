@@ -5,6 +5,8 @@ import Lightbox from 'yet-another-react-lightbox'
 
 interface ImageData {
   url: string
+  /** Smaller image for the grid; falls back to url */
+  thumbUrl?: string
   alt: string
   caption?: string
   width?: number
@@ -55,8 +57,11 @@ export default function ImageGalleryClient({ images, columns }: ImageGalleryClie
               className="relative w-full aspect-video overflow-hidden rounded-lg border border-accent-red/20 hover:border-accent-red/50 transition-all duration-300 cursor-pointer"
               style={{ lineHeight: 0 }}
             >
+              {/* Plain <img>: images are served unoptimized from R2 (see next.config.mjs) */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={img.url}
+                src={img.thumbUrl || img.url}
+                loading="lazy"
                 alt={img.alt || ''}
                 className="absolute inset-0 !w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 style={{ margin: 0, padding: 0, display: 'block', width: '100% !important' }}

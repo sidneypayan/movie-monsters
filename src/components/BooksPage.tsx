@@ -1,6 +1,5 @@
 import { getPayload } from 'payload'
 import config from '@/payload.config'
-import type { Book } from '@/payload-types'
 import Image from 'next/image'
 
 export default async function BooksPage() {

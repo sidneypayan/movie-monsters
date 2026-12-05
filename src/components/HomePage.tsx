@@ -175,8 +175,10 @@ export default async function HomePage() {
                 >
                   {featuredImage?.url ? (
                     <>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- served unoptimized from R2 */}
                       <img
                         src={featuredImage.url}
+                        loading="lazy"
                         alt={featuredImage.alt || category.name || ''}
                         className="w-full h-full object-cover transition-all duration-700 opacity-80 group-hover:opacity-100"
                       />

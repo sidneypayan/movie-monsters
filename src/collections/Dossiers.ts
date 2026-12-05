@@ -38,8 +38,10 @@ const generateSlug = (text: string): string => {
     .replace(/-+/g, '-')
 }
 
+type LexicalTextNode = { type?: string; text?: string; children?: LexicalTextNode[] }
+
 // Extract first sentence from Lexical editor content
-const extractFirstSentence = (content: any): string => {
+const extractFirstSentence = (content: { root?: { children?: LexicalTextNode[] } } | null | undefined): string => {
   if (!content?.root?.children) return ''
 
   for (const node of content.root.children) {
@@ -358,7 +360,7 @@ export const Dossiers: CollectionConfig = {
             } else if (req.user) {
               data.author = req.user.id
             }
-          } catch (error) {
+          } catch {
             if (req.user) {
               data.author = req.user.id
             }

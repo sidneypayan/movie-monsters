@@ -1,4 +1,4 @@
-import { getPayload } from 'payload'
+import { getPayload, type Where } from 'payload'
 import config from '@/payload.config'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
@@ -18,7 +18,7 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
   const payload = await getPayload({ config })
 
   // Fetch the dossier — skip status filter in preview mode
-  const where: Record<string, any> = { slug: { equals: slug } }
+  const where: Where = { slug: { equals: slug } }
   if (!isPreview) {
     where.status = { equals: 'published' }
   }
@@ -123,8 +123,8 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
           <RichText
             content={dossier.content}
             gallery={{
-              images: (dossier as any).galleryImages,
-              columns: (dossier as any).galleryColumns,
+              images: dossier.galleryImages,
+              columns: dossier.galleryColumns,
             }}
           />
         </div>

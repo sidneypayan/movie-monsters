@@ -38,8 +38,10 @@ const generateSlug = (text: string): string => {
     .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
 }
 
+type LexicalTextNode = { type?: string; text?: string; children?: LexicalTextNode[] }
+
 // Extract first sentence from Lexical editor content
-const extractFirstSentence = (content: any): string => {
+const extractFirstSentence = (content: { root?: { children?: LexicalTextNode[] } } | null | undefined): string => {
   if (!content?.root?.children) return ''
 
   // Find first paragraph with text
@@ -372,7 +374,7 @@ export const Articles: CollectionConfig = {
               // Fallback to current user if Eric not found
               data.author = req.user.id
             }
-          } catch (error) {
+          } catch {
             // Fallback to current user on error
             if (req.user) {
               data.author = req.user.id

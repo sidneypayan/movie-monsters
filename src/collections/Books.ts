@@ -84,7 +84,7 @@ export const Books: CollectionConfig = {
           label: { en: 'Custom Label', fr: 'Libellé personnalisé' },
           localized: true,
           admin: {
-            condition: (_data: any, siblingData: any) => siblingData?.platform === 'other',
+            condition: (_data, siblingData) => siblingData?.platform === 'other',
           },
         },
       ],

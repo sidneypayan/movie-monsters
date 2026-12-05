@@ -29,7 +29,7 @@ export default function NewsletterSignup() {
         setStatus('error')
         setMessage(data.error || 'Une erreur est survenue')
       }
-    } catch (error) {
+    } catch {
       setStatus('error')
       setMessage('Une erreur est survenue')
     }

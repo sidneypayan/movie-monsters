@@ -73,7 +73,7 @@ export default async function AboutPage() {
               {/* Social Links */}
               {biography.socialLinks && biography.socialLinks.length > 0 && (
                 <div className="flex flex-wrap gap-3 pt-6 border-t border-dark-border">
-                  {biography.socialLinks.map((link: any, index: number) => (
+                  {biography.socialLinks.map((link, index) => (
                     <a
                       key={index}
                       href={link.url}
