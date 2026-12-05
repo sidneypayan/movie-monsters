@@ -2,6 +2,8 @@ import DossierPage from '@/components/DossierPage'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { draftMode } from 'next/headers'
+import type { Metadata } from 'next'
+import { getPublishedPost, postMetadata, postJsonLd, JsonLd } from '@/lib/seo'
 
 // Revalidate every 60 seconds - ISR for dynamic content
 export const revalidate = 60
@@ -12,10 +14,22 @@ interface DossierPageRouteProps {
   }>
 }
 
+export async function generateMetadata({ params }: DossierPageRouteProps): Promise<Metadata> {
+  const { slug } = await params
+  const dossier = await getPublishedPost('dossiers', slug)
+  return postMetadata(dossier, `/dossiers/${slug}`)
+}
+
 export default async function FrontendDossierPage({ params }: DossierPageRouteProps) {
   const { slug } = await params
   const { isEnabled: isPreview } = await draftMode()
-  return <DossierPage slug={slug} isPreview={isPreview} />
+  const dossier = isPreview ? null : await getPublishedPost('dossiers', slug)
+  return (
+    <>
+      {dossier && <JsonLd data={postJsonLd(dossier, `/dossiers/${slug}`)} />}
+      <DossierPage slug={slug} isPreview={isPreview} />
+    </>
+  )
 }
 
 export async function generateStaticParams() {

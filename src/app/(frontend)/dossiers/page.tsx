@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import ArticleCard from '@/components/ArticleCard'
@@ -5,6 +6,13 @@ import type { Dossier } from '@/payload-types'
 
 // Revalidate every 60 seconds - ISR for dynamic content
 export const revalidate = 60
+
+export const metadata: Metadata = {
+  title: "Dossiers",
+  description: "Dossiers thématiques et analyses approfondies sur le cinéma d'horreur et fantastique.",
+  alternates: { canonical: '/dossiers' },
+  openGraph: { url: '/dossiers', title: "Dossiers", description: "Dossiers thématiques et analyses approfondies sur le cinéma d'horreur et fantastique." },
+}
 
 export default async function FrontendDossiersPage() {
   const payload = await getPayload({ config })
