@@ -61,6 +61,9 @@ export default async function FrontendLayout({
       <body suppressHydrationWarning>
         <Analytics />
         <VintagePostersBackground />
+        {/* Old-film atmosphere: grain + vignette (decorative, never blocks clicks) */}
+        <div className="film-vignette" aria-hidden />
+        <div className="film-grain" aria-hidden />
         <Navigation />
         {children}
         <Footer />

@@ -8,6 +8,7 @@ interface PostHeaderProps {
   excerpt?: string | null
   publishedDate?: string | null
   authorName?: string | null
+  readingTime?: number
   category?: Category | null
   image?: Media | null
 }
@@ -17,7 +18,7 @@ interface PostHeaderProps {
  * - Portrait poster (most covers): shown beside the title, like a film sheet.
  * - Landscape poster: shown full width under the title, at its own ratio (no bars).
  */
-export default function PostHeader({ title, excerpt, publishedDate, authorName, category, image }: PostHeaderProps) {
+export default function PostHeader({ title, excerpt, publishedDate, authorName, readingTime, category, image }: PostHeaderProps) {
   const hasImage = Boolean(image?.url)
   const isPortrait = hasImage && (image?.width ?? 2) / (image?.height ?? 3) < 0.9
 
@@ -44,6 +45,7 @@ export default function PostHeader({ title, excerpt, publishedDate, authorName, 
           </time>
         )}
         {authorName && <span>par {authorName}</span>}
+        {readingTime ? <span>{readingTime} min de lecture</span> : null}
       </div>
     </div>
   )

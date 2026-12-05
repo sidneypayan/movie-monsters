@@ -8,7 +8,7 @@ export default function VintagePostersBackground() {
         top: '8%',
         left: '5%',
         transform: 'rotate(-8deg)',
-        backgroundImage: 'url(https://pub-cf1d1f8a481e4af89879163f7898602b.r2.dev/images/monsters.png)'
+        backgroundImage: 'url(/images/decor/monsters.webp)'
       }} />
       <div className="vintage-poster" style={{
         width: 'min(200px, 14vw)',
@@ -16,7 +16,7 @@ export default function VintagePostersBackground() {
         top: '65%',
         left: '8%',
         transform: 'rotate(-12deg)',
-        backgroundImage: 'url(https://pub-cf1d1f8a481e4af89879163f7898602b.r2.dev/images/witch.png)'
+        backgroundImage: 'url(/images/decor/witch.webp)'
       }} />
       <div className="vintage-poster" style={{
         width: 'min(190px, 13vw)',
@@ -24,7 +24,7 @@ export default function VintagePostersBackground() {
         top: '22%',
         right: '12%',
         transform: 'rotate(7deg)',
-        backgroundImage: 'url(https://pub-cf1d1f8a481e4af89879163f7898602b.r2.dev/images/church.png)'
+        backgroundImage: 'url(/images/decor/church.webp)'
       }} />
       <div className="vintage-poster" style={{
         width: 'min(210px, 14vw)',
@@ -32,7 +32,7 @@ export default function VintagePostersBackground() {
         bottom: '12%',
         right: '18%',
         transform: 'rotate(-10deg)',
-        backgroundImage: 'url(https://pub-cf1d1f8a481e4af89879163f7898602b.r2.dev/images/lagoon.png)'
+        backgroundImage: 'url(/images/decor/lagoon.webp)'
       }} />
       <div className="vintage-poster" style={{
         width: 'min(195px, 13vw)',
@@ -40,7 +40,7 @@ export default function VintagePostersBackground() {
         bottom: '5%',
         left: '40%',
         transform: 'rotate(5deg)',
-        backgroundImage: 'url(https://pub-cf1d1f8a481e4af89879163f7898602b.r2.dev/images/castle.png)'
+        backgroundImage: 'url(/images/decor/castle.webp)'
       }} />
     </>
   )

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import GoogleTranslate from '@/components/GoogleTranslate'
+import SearchDialog from '@/components/SearchDialog'
 
 const LINKS = [
   { href: '/', label: 'Accueil' },
@@ -44,12 +45,12 @@ export default function Navigation() {
           {/* Logo */}
           <Link
             href="/"
-            className="text-xl md:text-2xl font-light text-text-primary hover:text-white transition-colors neo-gothic-title whitespace-nowrap"
+            className="text-xl md:text-2xl font-light text-text-primary hover:text-white transition-colors neo-gothic-title whitespace-nowrap flicker-on-hover"
           >
             MOVIE MONSTERS
           </Link>
 
-          <div className="flex items-center gap-4 md:gap-8">
+          <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
             {/* Desktop links */}
             <div className="hidden md:flex items-center gap-8">
               {LINKS.map((link) => (
@@ -58,6 +59,9 @@ export default function Navigation() {
                 </Link>
               ))}
             </div>
+
+            {/* Search: visible on every screen size */}
+            <SearchDialog />
 
             {/* Language switcher: rendered once, visible on every screen size */}
             <div className="md:ml-4 md:border-l md:border-dark-border md:pl-4">

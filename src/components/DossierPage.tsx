@@ -3,6 +3,9 @@ import config from '@/payload.config'
 import { notFound } from 'next/navigation'
 import RichText from '@/components/RichText'
 import PostHeader from '@/components/PostHeader'
+import PostNav from '@/components/PostNav'
+import { readingTimeMinutes } from '@/lib/readingTime'
+import { SITE_URL } from '@/lib/seo'
 import ShareButtons from '@/components/ShareButtons'
 import PreviewBanner from '@/components/PreviewBanner'
 import RefreshRouteOnSave from '@/components/RefreshRouteOnSave'
@@ -70,6 +73,7 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
         title={dossier.title}
         excerpt={dossier.excerpt}
         publishedDate={dossier.publishedDate}
+        readingTime={readingTimeMinutes(dossier.content)}
         authorName={author?.name}
         category={category}
         image={featuredImage}
@@ -100,21 +104,23 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
             })}
           </h3>
           <ShareButtons
-            url={`https://yoursite.com/dossiers/${dossier.slug}`}
+            url={`${SITE_URL}/dossiers/${dossier.slug}`}
             title={dossier.title || ''}
           />
         </div>
+
+        {!isPreview && <PostNav collection="dossiers" currentId={dossier.id} publishedDate={dossier.publishedDate} />}
       </div>
 
       {/* Related Dossiers */}
       {relatedDossiers.length > 0 && (
-        <section className="py-20 relative overflow-hidden">
+        <section className="py-12 md:py-20 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gothic-purple/10 to-transparent" />
 
           <div className="container mx-auto px-4 relative z-10">
-            <div className="mb-16 max-w-4xl mx-auto">
+            <div className="mb-10 md:mb-16 max-w-4xl mx-auto">
               <h2 className="text-4xl md:text-5xl font-light text-text-primary neo-gothic-title mb-6 text-center">
-                Dossiers similaires
+                {category ? <>Dans la même catégorie<span className="block mt-3 font-display text-lg md:text-xl tracking-[0.2em] text-accent-red-light">{category.name}</span></> : 'Dossiers similaires'}
               </h2>
               <div className="w-32 h-0.5 bg-gradient-to-r from-transparent via-accent-purple to-transparent mx-auto rounded-full" />
             </div>

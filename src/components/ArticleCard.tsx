@@ -20,7 +20,7 @@ export default function ArticleCard({ article, routePrefix = 'articles' }: Artic
   return (
     <Link
       href={`/${routePrefix}/${article.slug}`}
-      className="group flex flex-col h-full bg-dark-elevated border border-dark-border rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-red/60 hover:shadow-[0_18px_45px_-12px_rgba(220,38,38,0.45)]"
+      className="reveal group flex flex-col h-full bg-dark-elevated border border-dark-border rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-red/60 hover:shadow-[0_18px_45px_-12px_rgba(220,38,38,0.45)]"
     >
       {featuredImage?.url && (
         <PosterFrame

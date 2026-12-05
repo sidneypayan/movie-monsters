@@ -379,3 +379,73 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
+
+/* ===== Old-film atmosphere ===== */
+.film-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 41;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: film-grain 0.9s steps(6) infinite;
+}
+
+@keyframes film-grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, -1%); }
+  80%  { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Flickering neon on hover (logo) */
+.flicker-on-hover:hover {
+  animation: flicker 1.4s linear 1;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(220, 38, 38, 0.6); }
+  20%, 24%, 55% { opacity: 0.35; text-shadow: none; }
+}
+
+/* Cards rise into view while scrolling (browsers with scroll-driven animations;
+   others simply show the cards). Uses the "translate" property so it does not
+   fight the hover lift, which uses "transform". */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 32px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .flicker-on-hover:hover,
+  .reveal {
+    animation: none;
+  }
+}
+
+/* Horizontal rows that scroll by swipe: hide the scrollbar (the fade on the edge shows there is more) */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

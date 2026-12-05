@@ -109,11 +109,26 @@ interface RichTextProps {
   gallery?: GalleryData | null
 }
 
+/** A paragraph with no visible text (only line breaks / spaces), as left by pressing Enter. */
+function isEmptyParagraph(node: unknown): boolean {
+  const n = node as { type?: string; children?: { type?: string; text?: string }[] }
+  if (n?.type !== 'paragraph') return false
+  return (n.children ?? []).every((c) => c.type === 'linebreak' || (c.type === 'text' && !c.text?.trim()))
+}
+
+/** Drop empty paragraphs at the start and end of the document (they render as big blank gaps). */
+function trimEmptyParagraphs(content: SerializedEditorState): SerializedEditorState {
+  const children = [...(content?.root?.children ?? [])]
+  while (children.length && isEmptyParagraph(children[0])) children.shift()
+  while (children.length && isEmptyParagraph(children[children.length - 1])) children.pop()
+  return { ...content, root: { ...content.root, children } }
+}
+
 export default function RichText({ content, gallery }: RichTextProps) {
   return (
     <div className="prose-img:max-w-4xl prose-img:mx-auto prose-img:w-4/5">
       <RichTextRenderer
-        data={content}
+        data={content?.root ? trimEmptyParagraphs(content) : content}
         converters={createConverters(gallery)}
       />
     </div>
