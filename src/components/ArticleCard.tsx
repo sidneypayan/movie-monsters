@@ -1,12 +1,13 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { Article, Dossier } from '@/payload-types'
+import PosterFrame from '@/components/PosterFrame'
 
 interface ArticleCardProps {
   article: Article | Dossier
   routePrefix?: string
 }
 
+/** Poster-style card: 2:3 frame like a cinema one-sheet, title block underneath. */
 export default function ArticleCard({ article, routePrefix = 'articles' }: ArticleCardProps) {
   const featuredImage = typeof article.featuredImage === 'object' && article.featuredImage !== null
     ? article.featuredImage
@@ -19,22 +20,20 @@ export default function ArticleCard({ article, routePrefix = 'articles' }: Artic
   return (
     <Link
       href={`/${routePrefix}/${article.slug}`}
-      className="group block bg-dark-elevated border border-dark-border hover:border-accent-red transition-all duration-300 overflow-hidden"
+      className="group flex flex-col h-full bg-dark-elevated border border-dark-border rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-red/60 hover:shadow-[0_18px_45px_-12px_rgba(220,38,38,0.45)]"
     >
-      {featuredImage && featuredImage.url && (
-        <div className="aspect-[16/10] relative overflow-hidden bg-dark-bg">
-          <Image
-            src={featuredImage.url}
-            alt={featuredImage.alt || article.title || ''}
-            fill
-            className="object-contain opacity-90 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
-          />
-        </div>
+      {featuredImage?.url && (
+        <PosterFrame
+          src={featuredImage.url}
+          alt={featuredImage.alt || article.title || ''}
+          className="aspect-[2/3]"
+          imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+        />
       )}
 
-      <div className="p-6">
+      <div className="flex flex-col flex-1 p-6 border-t border-accent-red/20">
         {category && (
-          <span className="inline-block text-xs uppercase tracking-wider text-accent-red mb-3 font-light">
+          <span className="inline-block text-xs uppercase tracking-[0.15em] text-accent-red-light mb-3 font-display">
             {category.name}
           </span>
         )}
@@ -50,7 +49,7 @@ export default function ArticleCard({ article, routePrefix = 'articles' }: Artic
         )}
 
         {article.publishedDate && (
-          <time className="text-xs text-text-muted uppercase tracking-wider font-light">
+          <time className="mt-auto text-xs text-text-muted uppercase tracking-wider font-light">
             {new Date(article.publishedDate).toLocaleDateString('fr-FR', {
               year: 'numeric',
               month: 'long',

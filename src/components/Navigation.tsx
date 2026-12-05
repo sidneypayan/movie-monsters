@@ -13,7 +13,7 @@ const LINKS = [
 ]
 
 const linkClass =
-  'text-lg uppercase tracking-wider text-text-primary hover:text-accent-red transition-colors neo-gothic-title'
+  'font-display text-base uppercase tracking-[0.15em] text-text-primary hover:text-accent-red-light transition-colors'
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)

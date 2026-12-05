@@ -92,7 +92,7 @@ export default async function BooksPage() {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block w-full py-2 px-4 text-center text-sm uppercase tracking-wider bg-accent-red/20 border border-accent-red/30 text-accent-red hover:bg-accent-red hover:text-white transition-all duration-300"
+                            className="block w-full py-2 px-4 text-center text-sm uppercase tracking-wider bg-accent-red/20 border border-accent-red/30 text-accent-red-light hover:bg-accent-red hover:text-white transition-all duration-300"
                           >
                             {label}
                           </a>

@@ -1,9 +1,8 @@
 import { getPayload, type Where } from 'payload'
 import config from '@/payload.config'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
-import Link from 'next/link'
 import RichText from '@/components/RichText'
+import PostHeader from '@/components/PostHeader'
 import ShareButtons from '@/components/ShareButtons'
 import PreviewBanner from '@/components/PreviewBanner'
 import RefreshRouteOnSave from '@/components/RefreshRouteOnSave'
@@ -68,61 +67,18 @@ export default async function ArticlePage({ slug, isPreview }: ArticlePageProps)
     <article className="bg-dark-bg min-h-screen">
       {isPreview && <PreviewBanner />}
       {isPreview && <RefreshRouteOnSave />}
-      {/* Article Header */}
-      <header className="relative pt-32 pb-20">
-        <div className="container mx-auto px-4 relative z-10 max-w-4xl">
-          {category && (
-            <Link
-              href={`/category/${category.slug}`}
-              className="inline-block px-4 py-2 bg-accent-purple/20 backdrop-blur-sm text-accent-purple border border-accent-purple/30 rounded-full mb-6 hover:bg-accent-purple/30 transition-all duration-300 text-sm uppercase tracking-wider font-light"
-            >
-              {category.name}
-            </Link>
-          )}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light mb-6 text-text-primary neo-gothic-title leading-tight">
-            {article.title}
-          </h1>
-          {article.excerpt && (
-            <p className="text-xl md:text-2xl text-text-secondary mb-8 font-light leading-relaxed">
-              {article.excerpt}
-            </p>
-          )}
-          <div className="flex items-center gap-6 text-text-muted text-sm uppercase tracking-wider font-light">
-            {article.publishedDate && (
-              <time>
-                {new Date(article.publishedDate).toLocaleDateString('fr-FR', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            )}
-            {author?.name && (
-              <span>par {author.name}</span>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Featured Image */}
-      {featuredImage && featuredImage.url && (
-        <div className="container mx-auto px-4 -mt-10 relative z-20 max-w-5xl mb-16">
-          <div className="aspect-video relative rounded-3xl overflow-hidden shadow-2xl border border-accent-purple/20 bg-dark-bg">
-            <Image
-              src={featuredImage.url}
-              alt={featuredImage.alt || article.title || ''}
-              fill
-              className="object-contain transition-all duration-700"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-gothic-purple/20 via-transparent to-gothic-crimson/20 pointer-events-none" />
-          </div>
-        </div>
-      )}
+      <PostHeader
+        title={article.title}
+        excerpt={article.excerpt}
+        publishedDate={article.publishedDate}
+        authorName={author?.name}
+        category={category}
+        image={featuredImage}
+      />
 
       {/* Article Content */}
-      <div className="container mx-auto px-4 py-16 max-w-4xl relative z-10">
-        <div className="prose prose-invert prose-xl max-w-none">
+      <div className="container mx-auto px-4 pt-12 pb-16 max-w-3xl relative z-10">
+        <div className="post-body prose prose-invert prose-xl max-w-none">
           <RichText
             content={article.content}
             gallery={{

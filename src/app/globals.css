@@ -7,8 +7,13 @@
     @apply bg-dark-bg text-text-primary;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1 {
     font-family: var(--font-creepster), cursive;
+  }
+
+  h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), 'Impact', sans-serif;
+    letter-spacing: 0.03em;
   }
 }
 
@@ -72,12 +77,26 @@
   }
 
   .prose p {
-    @apply mb-4 leading-relaxed text-text-secondary text-lg;
+    @apply mb-6 font-serif;
+    font-size: 1.1875rem;
+    line-height: 1.8;
+    color: #E6DED6;
     font-weight: 400;
   }
 
+  /* Drop cap on the first paragraph of articles and dossiers */
+  .post-body .payload-richtext > p:first-child::first-letter {
+    font-family: var(--font-creepster), cursive;
+    float: left;
+    font-size: 4.2em;
+    line-height: 0.85;
+    margin: 0.08em 0.12em 0 0;
+    color: #DC143C;
+    text-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+  }
+
   .prose a {
-    @apply text-accent-red underline hover:text-accent-red-dark transition-colors;
+    @apply text-accent-red-light underline underline-offset-2 hover:text-white transition-colors;
   }
 
   .prose img {
@@ -86,7 +105,10 @@
 
   .prose ul,
   .prose ol {
-    @apply mb-4 ml-6 text-text-secondary;
+    @apply mb-6 ml-6 font-serif;
+    font-size: 1.1875rem;
+    line-height: 1.8;
+    color: #E6DED6;
   }
 
   .prose li {
@@ -94,7 +116,7 @@
   }
 
   .prose blockquote {
-    @apply border-l-2 border-accent-red pl-4 italic my-6 text-text-secondary;
+    @apply border-l-2 border-accent-red pl-6 italic my-8 font-serif text-xl text-text-secondary;
   }
 }
 

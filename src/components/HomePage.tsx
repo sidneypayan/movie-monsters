@@ -4,7 +4,7 @@ import ArticleCard from '@/components/ArticleCard'
 // import NewsletterSignup from '@/components/NewsletterSignup'
 import VisitorCounter from '@/components/VisitorCounter'
 import type { Article } from '@/payload-types'
-import Image from 'next/image'
+import PosterFrame from '@/components/PosterFrame'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
@@ -123,16 +123,18 @@ export default async function HomePage() {
             {latestArticle && latestArticleImage?.url && (
               <div className="relative max-w-2xl mx-auto">
                 <a href={`/articles/${latestArticle.slug}`} className="group block">
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-accent-red/20 bg-dark-bg">
-                    <Image
+                  <div className="relative overflow-hidden rounded-2xl border border-accent-red/20 transition-all duration-500 group-hover:border-accent-red/50 group-hover:shadow-[0_0_50px_rgba(220,38,38,0.25)]">
+                    <PosterFrame
                       src={latestArticleImage.url}
                       alt={latestArticleImage.alt || latestArticle.title || ''}
-                      fill
-                      className="object-contain transition-all duration-700"
+                      className="aspect-[16/9]"
+                      imageClassName="transition-transform duration-700 group-hover:scale-[1.03]"
+                      priority
+                      sizes="(min-width: 768px) 672px, 100vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-accent-red/10 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                      <span className="inline-block px-3 py-1 rounded-full bg-accent-red/20 backdrop-blur-sm text-accent-red border border-accent-red/30 text-xs uppercase tracking-wider mb-2">
+                      <span className="inline-block px-3 py-1 rounded-full bg-accent-red/20 backdrop-blur-sm text-accent-red-light border border-accent-red/30 text-xs uppercase tracking-wider font-display mb-2">
                         Derniers articles
                       </span>
                       <h2 className="text-xl md:text-2xl font-light text-white mb-2 uppercase tracking-wide">
@@ -231,16 +233,13 @@ export default async function HomePage() {
                   }}
                 >
                   {featuredImage?.url && (
-                    <div className="relative w-full md:w-2/5 h-80 rounded-2xl bg-dark-bg flex items-center justify-center">
-                      <Image
-                        src={featuredImage.url}
-                        alt={featuredImage.alt || dossier.title || ''}
-                        width={featuredImage.width || 800}
-                        height={featuredImage.height || 600}
-                        className="max-w-full max-h-full object-contain opacity-90 group-hover:opacity-100 transition-all duration-700 rounded-2xl"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-br from-gothic-purple/30 via-transparent to-gothic-crimson/30 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
-                    </div>
+                    <PosterFrame
+                      src={featuredImage.url}
+                      alt={featuredImage.alt || dossier.title || ''}
+                      className="w-full md:w-2/5 h-80 rounded-2xl flex-shrink-0"
+                      imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+                      sizes="(min-width: 768px) 400px, 100vw"
+                    />
                   )}
                   <div className="w-full md:w-3/5 space-y-3 p-4">
                     <h3 className="text-xl md:text-2xl font-light text-text-primary group-hover:text-white transition-colors uppercase tracking-wide">

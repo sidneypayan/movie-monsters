@@ -21,15 +21,21 @@ module.exports = {
         },
         accent: {
           red: '#DC143C',
+          'red-light': '#F2556B', // red for small text (AA contrast)
           'red-dark': '#8B0000',
           purple: '#9D4EDD',
+          'purple-light': '#B57EEA', // purple for small text (AA contrast)
           gold: '#D4AF37',
         },
         text: {
           primary: '#F5F5F5',
           secondary: '#B8A0B8',
-          muted: '#6B5B6B',
+          muted: '#A898A8', // was #6B5B6B (2.8:1, unreadable)
         },
+      },
+      fontFamily: {
+        display: ['var(--font-display)', 'Impact', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       typography: {
         DEFAULT: {

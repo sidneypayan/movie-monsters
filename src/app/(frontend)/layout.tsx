@@ -2,7 +2,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import VintagePostersBackground from '@/components/VintagePostersBackground'
 import { Analytics } from '@vercel/analytics/react'
-import { Creepster } from 'next/font/google'
+import { Creepster, Lora, Oswald } from 'next/font/google'
 import type { Metadata } from 'next'
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/seo'
 import '@/app/globals.css'
@@ -36,13 +36,28 @@ const creepster = Creepster({
   variable: '--font-creepster',
 })
 
+// Headings, navigation, labels: condensed poster lettering (Creepster stays for the logo and big titles)
+const oswald = Oswald({
+  weight: ['400', '500'],
+  subsets: ['latin'],
+  variable: '--font-display',
+})
+
+// Article text: a serif made for reading on screen
+const lora = Lora({
+  weight: ['400', '600'],
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-serif',
+})
+
 export default async function FrontendLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" className={creepster.variable}>
+    <html lang="fr" className={`${creepster.variable} ${oswald.variable} ${lora.variable}`}>
       <body suppressHydrationWarning>
         <Analytics />
         <VintagePostersBackground />

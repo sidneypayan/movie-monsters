@@ -97,15 +97,8 @@ export default async function CategoryPage({ slug }: CategoryPageProps) {
         <div className="container mx-auto px-4 relative z-10">
           {articles.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {articles.map((article, index) => (
-                <div
-                  key={article.id}
-                  style={{
-                    marginTop: index % 3 === 1 ? '4rem' : '0',
-                  }}
-                >
-                  <ArticleCard article={article as Article} />
-                </div>
+              {articles.map((article) => (
+                <ArticleCard key={article.id} article={article as Article} />
               ))}
             </div>
           ) : (
