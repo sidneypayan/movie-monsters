@@ -95,8 +95,8 @@ export default async function ArticlePage({ slug, isPreview }: ArticlePageProps)
                 })}
               </time>
             )}
-            {author && author.email && (
-              <span>par {author.email}</span>
+            {author?.name && (
+              <span>par {author.name}</span>
             )}
           </div>
         </div>

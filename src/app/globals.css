@@ -296,12 +296,8 @@ body {
   display: none !important;
 }
 
-#google_translate_element .goog-te-gadget {
-  font-size: 0;
-  color: transparent;
-}
-
-#google_translate_element .goog-te-gadget .goog-te-combo {
+/* Our language switcher (GoogleTranslate.tsx) */
+.mm-lang-select {
   background: transparent;
   border: 1px solid rgba(220, 38, 38, 0.3);
   color: #d4d4d4;
@@ -315,13 +311,35 @@ body {
   font-family: inherit;
 }
 
-#google_translate_element .goog-te-gadget .goog-te-combo:hover {
+.mm-lang-select:hover,
+.mm-lang-select:focus-visible {
   border-color: rgba(220, 38, 38, 0.6);
 }
 
-#google_translate_element .goog-te-gadget .goog-te-combo option {
+.mm-lang-select option {
   background: #1a1a2e;
   color: #d4d4d4;
+}
+
+/* Google's own widget: loaded (needed to apply translations) but never shown */
+.mm-gt-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Google's tooltip/highlight on translated text */
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
 }
 
 .goog-te-banner-frame {
