@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import type { Article, Dossier, Media, User } from '@/payload-types'
+import { META_DESCRIPTION_MAX, truncateText } from '@/lib/text'
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://movie-monsters.com').replace(/\/$/, '')
 export const SITE_NAME = 'Movie Monsters'
@@ -49,7 +50,7 @@ export function postMetadata(post: Post | null, path: string): Metadata {
   if (!post) return { title: 'Page introuvable', robots: { index: false } }
 
   const title = post.metaTitle || post.title
-  const description = post.metaDescription || post.excerpt || SITE_DESCRIPTION
+  const description = post.metaDescription || truncateText(post.excerpt, META_DESCRIPTION_MAX) || SITE_DESCRIPTION
   const image = socialImage(asMedia(post.metaImage) || asMedia(post.featuredImage))
   const author = typeof post.author === 'object' && post.author ? (post.author as User).name : undefined
 
@@ -85,7 +86,7 @@ export function postJsonLd(post: Post, path: string) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.metaDescription || post.excerpt || undefined,
+    description: post.metaDescription || truncateText(post.excerpt, META_DESCRIPTION_MAX) || undefined,
     image: image ? [image.url] : undefined,
     datePublished: post.publishedDate || post.createdAt,
     dateModified: post.updatedAt,

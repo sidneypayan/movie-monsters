@@ -4,6 +4,8 @@ import config from '@/payload.config'
 import Link from 'next/link'
 import ArticleCard from '@/components/ArticleCard'
 import type { Dossier } from '@/payload-types'
+import TitleDivider from '@/components/TitleDivider'
+import TwoToneTitle from '@/components/TwoToneTitle'
 
 // Revalidate every 60 seconds - ISR for dynamic content
 export const revalidate = 60
@@ -32,8 +34,9 @@ export default async function FrontendDossiersPage() {
     <div className="bg-dark-bg min-h-screen pt-32 pb-20">
       <div className="container mx-auto px-4">
         <div className="mb-16 max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title mb-6 text-center drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider">
-            Dossiers
+          <h1 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title mb-6 text-center drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider has-motif">
+            <TwoToneTitle text="Les dossiers" />
+            <TitleDivider motif="blood" />
           </h1>
         </div>
 
@@ -53,12 +56,12 @@ export default async function FrontendDossiersPage() {
           </div>
         ) : (
           <div className="max-w-xl mx-auto text-center rounded-3xl border border-accent-red/20 bg-dark-elevated/60 backdrop-blur-sm px-8 py-14">
-            <p className="neo-gothic-title text-3xl text-text-primary mb-4">{'La crypte est encore scellée'}</p>
+            <p className="neo-gothic-title text-3xl text-text-primary mb-4"><TwoToneTitle text="La crypte est encore scellée" /></p>
             <p className="font-serif text-text-secondary mb-8">
               {'Les premiers dossiers arrivent bientôt. En attendant, les articles vous attendent.'}
             </p>
             <Link
-              href="/"
+              href="/articles"
               className="inline-flex items-center gap-2 font-display uppercase tracking-[0.2em] text-sm text-text-primary border-b border-accent-red/60 pb-1 hover:text-accent-red-light transition-colors"
             >
               {'Voir les articles'} <span aria-hidden>{'→'}</span>

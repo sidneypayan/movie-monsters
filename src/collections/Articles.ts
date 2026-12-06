@@ -25,6 +25,7 @@ import {
   InlineToolbarFeature,
 } from '@payloadcms/richtext-lexical'
 import { ImageBlock, GalleryPlaceholderBlock, YouTubeBlock } from './shared/blocks'
+import { extractExcerpt } from './shared/excerpt'
 
 // Generate URL-friendly slug from text
 const generateSlug = (text: string): string => {
@@ -38,40 +39,6 @@ const generateSlug = (text: string): string => {
     .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
 }
 
-type LexicalTextNode = { type?: string; text?: string; children?: LexicalTextNode[] }
-
-// Extract first sentence from Lexical editor content
-const extractFirstSentence = (content: { root?: { children?: LexicalTextNode[] } } | null | undefined): string => {
-  if (!content?.root?.children) return ''
-
-  // Find first paragraph with text
-  for (const node of content.root.children) {
-    if (node.type === 'paragraph' && node.children) {
-      let fullText = ''
-
-      // Concatenate all text nodes in the paragraph
-      for (const child of node.children) {
-        if (child.type === 'text' && child.text) {
-          fullText += child.text
-        }
-      }
-
-      if (fullText) {
-        // Extract first sentence (until . ! or ?)
-        const match = fullText.match(/^[^.!?]+[.!?]/)
-        const sentence = match ? match[0] : fullText
-
-        // Limit to 160 characters for SEO
-        if (sentence.length > 160) {
-          return sentence.substring(0, 157) + '...'
-        }
-        return sentence
-      }
-    }
-  }
-
-  return ''
-}
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -389,7 +356,7 @@ export const Articles: CollectionConfig = {
 
         // Auto-generate excerpt from first sentence if not provided
         if (!data.excerpt && data.content) {
-          const firstSentence = extractFirstSentence(data.content)
+          const firstSentence = extractExcerpt(data.content)
           if (firstSentence) {
             data.excerpt = firstSentence
           }

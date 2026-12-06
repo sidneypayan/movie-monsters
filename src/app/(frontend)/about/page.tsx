@@ -5,10 +5,10 @@ import AboutPage from '@/components/AboutPage'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: "À propos",
+  title: "L'auteur",
   description: "Qui se cache derrière Movie Monsters : biographie de l'auteur et passion pour le cinéma d'horreur et fantastique.",
   alternates: { canonical: '/about' },
-  openGraph: { url: '/about', title: "À propos", description: "Qui se cache derrière Movie Monsters : biographie de l'auteur et passion pour le cinéma d'horreur et fantastique." },
+  openGraph: { url: '/about', title: "L'auteur", description: "Qui se cache derrière Movie Monsters : biographie de l'auteur et passion pour le cinéma d'horreur et fantastique." },
 }
 
 export default async function FrontendAboutPage() {

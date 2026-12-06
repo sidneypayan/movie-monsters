@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import ArticleCard from '@/components/ArticleCard'
@@ -5,6 +6,9 @@ import ArticleCard from '@/components/ArticleCard'
 import VisitorCounter from '@/components/VisitorCounter'
 import type { Article } from '@/payload-types'
 import PosterFrame from '@/components/PosterFrame'
+import TitleDivider from '@/components/TitleDivider'
+import TwoToneTitle from '@/components/TwoToneTitle'
+import CategoryTile from '@/components/CategoryTile'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
@@ -63,12 +67,12 @@ export default async function HomePage() {
       {/* Hero - Organic flowing design */}
       <section className="relative z-10 bg-dark-bg min-h-[65vh] flex items-center justify-center pt-20 pb-10 overflow-hidden">
         {/* Intensified gradient blobs */}
-        <div className="absolute top-0 -left-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-gothic-purple/50 via-accent-purple/30 to-transparent blur-3xl" />
+        <div className="absolute top-0 -left-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-gothic-purple/50 via-accent-red/30 to-transparent blur-3xl" />
         <div className="absolute bottom-0 -right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-tl from-accent-red/40 via-gothic-crimson/20 to-transparent blur-3xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-accent-red/20 blur-2xl" />
 
         {/* Additional atmospheric layers */}
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-accent-purple/20 to-transparent blur-3xl" />
+        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-accent-red/20 to-transparent blur-3xl" />
 
         {/* Background video with cinema screen effect */}
         <div className="absolute inset-0 pointer-events-none">
@@ -192,63 +196,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Categories: swipeable row on mobile, 3 x 2 grid from tablets up */}
-      {categories.length > 0 && (
-        <section className="py-20 relative z-10">
-          <div className="container mx-auto px-4 mb-12">
-            <h2 className="text-4xl md:text-5xl font-light text-text-primary neo-gothic-title text-center drop-shadow-[0_0_20px_rgba(220,38,38,0.2)] oozing-divider">
-              {"Catégories"}
-            </h2>
-          </div>
-
-          <div className="relative max-w-6xl mx-auto">
-            <ul className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-4 px-4 pb-4 scrollbar-hide">
-              {categories.map((category) => {
-                const featuredImage = typeof category.featuredImage === 'object' && category.featuredImage !== null
-                  ? category.featuredImage
-                  : null
-
-                return (
-                  <li key={category.id} className="snap-start flex-shrink-0 w-[75vw] max-w-xs md:w-auto md:max-w-none">
-                    <a
-                      href={`/category/${category.slug}`}
-                      className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-accent-red/20 hover:border-accent-red/60 bg-gradient-to-br from-gothic-purple to-gothic-crimson shadow-[0_0_30px_rgba(220,38,38,0.08)] hover:shadow-[0_0_45px_rgba(220,38,38,0.3)] transition-all duration-500"
-                    >
-                      {featuredImage?.url && (
-                        // eslint-disable-next-line @next/next/no-img-element -- served unoptimized from R2
-                        <img
-                          src={featuredImage.url}
-                          loading="lazy"
-                          alt=""
-                          className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
-                        />
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" aria-hidden />
-                      <div className="absolute inset-x-0 bottom-0 p-5">
-                        <h3 className="text-2xl uppercase tracking-wider text-white leading-tight">{category.name}</h3>
-                        <CategoryCount count={categoryCounts.get(category.id) ?? 0} />
-                      </div>
-                      <span className="absolute top-4 right-4 font-display text-accent-red-light opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500" aria-hidden>
-                        →
-                      </span>
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-            {/* Hint that the row scrolls (mobile only) */}
-            <div className="md:hidden pointer-events-none absolute top-0 right-0 bottom-4 w-12 bg-gradient-to-l from-dark-bg to-transparent" aria-hidden />
-          </div>
-        </section>
-      )}
-
       {/* Dossiers - Staggered flowing layout */}
       {allDossiers.length > 0 && (
-      <section className="py-20 relative z-10">
+      <section className="py-12 md:py-20 relative z-10">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title mb-6 text-center drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider">
-              DOSSIERS
+          <div className="mb-10 md:mb-16 max-w-4xl mx-auto">
+            <h2 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title mb-6 text-center drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider has-motif">
+              <TwoToneTitle text="Les dossiers" />
+              <TitleDivider motif="blood" />
             </h2>
           </div>
 
@@ -309,18 +264,12 @@ export default async function HomePage() {
 
       {/* Recent - Flowing grid */}
       {recentArticles.length > 0 && (
-        <section className="py-20 relative z-10">
+        <section className="py-12 md:py-20 relative z-10">
           <div className="container mx-auto px-4 relative z-10">
-            <div className="mb-16 max-w-4xl mx-auto">
-              <h2 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title text-center drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider">
-                {'Articles R\u00E9cents'.split(' ').map((word, i, arr) => {
-                  const isLastWord = i === arr.length - 1
-                  return (
-                    <span key={i} className={isLastWord ? 'text-accent-red' : ''}>
-                      {word}{i < arr.length - 1 ? ' ' : ''}
-                    </span>
-                  )
-                })}
+            <div className="mb-10 md:mb-16 max-w-4xl mx-auto">
+              <h2 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title text-center drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider has-motif">
+                <TwoToneTitle text={'Articles r\u00E9cents'} />
+                <TitleDivider motif="film" />
               </h2>
             </div>
 
@@ -332,6 +281,50 @@ export default async function HomePage() {
                 />
               ))}
             </div>
+
+            <div className="text-center mt-14">
+              <Link
+                href="/articles"
+                className="inline-flex items-center gap-3 px-8 py-3 rounded border border-accent-red/50 font-display uppercase tracking-[0.2em] text-sm text-text-primary hover:bg-accent-red/20 hover:border-accent-red transition-colors"
+              >
+                {'Voir tous les articles'} <span aria-hidden>{'→'}</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Categories: swipeable row on mobile, 3 x 2 grid from tablets up */}
+      {categories.length > 0 && (
+        <section className="py-12 md:py-20 relative z-10">
+          <div className="container mx-auto px-4 mb-8 md:mb-12">
+            <h2 className="text-4xl md:text-5xl font-light text-text-primary neo-gothic-title text-center drop-shadow-[0_0_20px_rgba(220,38,38,0.2)] oozing-divider has-motif">
+              <TwoToneTitle text="Les catégories" />
+              <TitleDivider motif="stitch" />
+            </h2>
+          </div>
+
+          <div className="relative max-w-6xl mx-auto">
+            <ul className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-4 px-4 pb-4 scrollbar-hide">
+              {categories.map((category) => {
+                const featuredImage = typeof category.featuredImage === 'object' && category.featuredImage !== null
+                  ? category.featuredImage
+                  : null
+
+                return (
+                  <li key={category.id} className="snap-start flex-shrink-0 w-[75vw] max-w-xs md:w-auto md:max-w-none">
+                    <CategoryTile
+                      name={category.name ?? ''}
+                      slug={category.slug ?? ''}
+                      imageUrl={featuredImage?.url}
+                      count={categoryCounts.get(category.id) ?? 0}
+                    />
+                  </li>
+                )
+              })}
+            </ul>
+            {/* Hint that the row scrolls (mobile only) */}
+            <div className="md:hidden pointer-events-none absolute top-0 right-0 bottom-4 w-12 bg-gradient-to-l from-dark-bg to-transparent" aria-hidden />
           </div>
         </section>
       )}
@@ -339,8 +332,9 @@ export default async function HomePage() {
       {/* Newsletter - Organic centered */}
       {/* <section className="py-32 relative">
         <div className="container mx-auto px-4 max-w-3xl text-center relative z-10">
-          <h2 className="text-6xl md:text-7xl font-light text-text-primary neo-gothic-title mb-8 drop-shadow-[0_0_30px_rgba(220,38,38,0.3)] oozing-divider">
-            Abonnez-vous à notre newsletter
+          <h2 className="text-6xl md:text-7xl font-light text-text-primary neo-gothic-title mb-8 drop-shadow-[0_0_30px_rgba(220,38,38,0.3)] oozing-divider has-motif">
+            <TwoToneTitle text="Abonnez-vous à notre newsletter" />
+            <TitleDivider motif="bat" />
           </h2>
 
           <p className="text-xl text-text-secondary font-light mb-12 leading-relaxed drop-shadow-[0_0_10px_rgba(0,0,0,0.8)]">
@@ -353,10 +347,3 @@ export default async function HomePage() {
   )
 }
 
-function CategoryCount({ count }: { count: number }) {
-  return (
-    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-text-secondary group-hover:text-accent-red-light transition-colors">
-      {count === 0 ? 'Bientôt' : `${count} ${count > 1 ? 'articles' : 'article'}`}
-    </p>
-  )
-}

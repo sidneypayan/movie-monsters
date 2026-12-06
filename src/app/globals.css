@@ -15,6 +15,35 @@
     font-family: var(--font-display), 'Impact', sans-serif;
     letter-spacing: 0.03em;
   }
+
+  /* Highlighted text: dark crimson instead of the browser's blue */
+  ::selection {
+    background: rgba(220, 20, 60, 0.45);
+    color: #fff;
+  }
+
+  /* Thin dark scrollbar with a crimson thumb */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #6B1818 #141414;
+  }
+  /* Safari (ignores scrollbar-color) */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #141414; }
+  ::-webkit-scrollbar-thumb {
+    background: #6B1818;
+    border-radius: 9999px;
+    border: 2px solid #141414;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #DC143C; }
+
+  /* Keyboard focus: a clear crimson outline, never shown on mouse clicks.
+     In the base layer so a component's own focus style (utilities) still wins. */
+  :focus-visible {
+    outline: 2px solid #F2556B;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 @layer components {
@@ -41,35 +70,105 @@
     @apply relative pb-8 mb-8;
   }
 
+  /* Hairline that fades out on both sides, interrupted in the middle by the cross */
   .oozing-divider::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 200px;
+    width: min(260px, 70%);
     height: 1px;
     background: linear-gradient(90deg,
       transparent,
-      rgba(139, 0, 0, 0.3) 20%,
-      rgba(220, 38, 38, 0.8) 50%,
-      rgba(139, 0, 0, 0.3) 80%,
+      rgba(139, 0, 0, 0.35) 25%,
+      rgba(220, 20, 60, 0.9) calc(50% - 18px),
+      transparent calc(50% - 18px),
+      transparent calc(50% + 18px),
+      rgba(220, 20, 60, 0.9) calc(50% + 18px),
+      rgba(139, 0, 0, 0.35) 75%,
       transparent
     );
-    box-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+    box-shadow: 0 0 8px rgba(220, 20, 60, 0.25);
   }
 
+  /* Inverted cross drawn in SVG (the ⸸ glyph is missing from the title fonts and
+     rendered differently on every system), with a slow glow */
   .oozing-divider::before {
-    content: '⸸';
+    content: '';
     position: absolute;
-    bottom: -10px;
+    bottom: -13px;
+    left: 50%;
+    width: 14px;
+    height: 26px;
+    transform: translateX(-50%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 26'%3E%3Cpath fill='%23DC143C' d='M6 0h2v26H6zM0 15h14v2H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 0 4px rgba(220, 20, 60, 0.8)) drop-shadow(0 0 10px rgba(139, 0, 0, 0.6));
+    animation: mm-cross-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes mm-cross-glow {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; filter: drop-shadow(0 0 6px rgba(220, 20, 60, 1)) drop-shadow(0 0 16px rgba(139, 0, 0, 0.8)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oozing-divider::before { animation: none; }
+  }
+
+  /* Themed motifs (TitleDivider.tsx) replace the default line and cross */
+  .oozing-divider.has-motif::before,
+  .oozing-divider.has-motif::after { content: none; }
+
+  .mm-motif {
+    position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    color: #dc2626;
-    font-size: 14px;
-    text-shadow:
-      0 0 10px rgba(220, 38, 38, 0.6),
-      0 0 20px rgba(139, 0, 0, 0.4);
+    pointer-events: none;
+    line-height: 0;
+  }
+  .mm-motif svg { max-width: 80vw; height: auto; overflow: visible; }
+
+  /* Film strip: perforations roll, the lit frame flickers like a projector */
+  .mm-film-perfs { animation: mm-film-roll 1.6s linear infinite; }
+  @keyframes mm-film-roll { to { transform: translateX(14px); } }
+  .mm-film-lit { animation: mm-film-flicker 2.4s steps(1) infinite; }
+  @keyframes mm-film-flicker { 0%, 100% { opacity: 1; } 31% { opacity: .7; } 33% { opacity: 1; } 62% { opacity: .82; } 64% { opacity: 1; } }
+
+  /* Blood: drips stretch, one drop falls */
+  .mm-blood-ooze, .mm-blood-ooze2 { transform-box: fill-box; transform-origin: top; }
+  .mm-blood-ooze { animation: mm-blood-ooze 5s ease-in-out infinite; }
+  .mm-blood-ooze2 { animation: mm-blood-ooze 7s ease-in-out 1.5s infinite; }
+  @keyframes mm-blood-ooze { 0%, 100% { transform: scaleY(1); } 55% { transform: scaleY(1.3); } 70% { transform: scaleY(.95); } }
+  .mm-blood-fall { opacity: 0; animation: mm-blood-fall 5s ease-in 2.2s infinite; }
+  @keyframes mm-blood-fall { 0% { opacity: 0; transform: translateY(0); } 8% { opacity: 1; } 55% { opacity: 1; transform: translateY(9px); } 70%, 100% { opacity: 0; transform: translateY(12px); } }
+
+  /* Stitches sew themselves one by one; the bolts spark */
+  .mm-stitch line { stroke-dasharray: 20; stroke-dashoffset: 20; animation: mm-sew 6s ease-out infinite; }
+  @keyframes mm-sew { 0% { stroke-dashoffset: 20; } 12%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 20; } }
+  .mm-spark { opacity: 0; animation: mm-spark 3.2s steps(1) infinite; }
+  @keyframes mm-spark { 0%, 100% { opacity: 0; } 46% { opacity: 1; } 50% { opacity: 0; } 53% { opacity: .8; } 57% { opacity: 0; } }
+
+  /* Spider going up and down its thread */
+  .mm-web-thread { transform-box: fill-box; transform-origin: top; animation: mm-web-thread 6s ease-in-out infinite; }
+  @keyframes mm-web-thread { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+  .mm-web-spider { animation: mm-web-drop 6s ease-in-out infinite; }
+  @keyframes mm-web-drop { 0%, 100% { transform: translateY(-11px); } 50% { transform: translateY(0); } }
+
+  /* Bat flapping and hovering */
+  .mm-bat-wings { transform-box: view-box; transform-origin: 150px 20px; animation: mm-bat-flap .9s ease-in-out infinite; }
+  @keyframes mm-bat-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.35); } }
+  .mm-bat-body { animation: mm-bat-bob 2.7s ease-in-out infinite; }
+  @keyframes mm-bat-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+  /* Claw marks slashing in, then fading */
+  .mm-claw { transform-box: fill-box; transform-origin: left center; animation: mm-claw 6s cubic-bezier(.2, .8, .2, 1) infinite; }
+  @keyframes mm-claw { 0% { transform: scaleX(0); opacity: 1; } 7%, 85% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mm-motif * { animation: none !important; }
+    .mm-stitch line { stroke-dashoffset: 0; }
+    .mm-blood-fall, .mm-spark { opacity: 0; }
   }
 
   .prose h4 {
@@ -195,24 +294,6 @@
   }
 }
 
-@keyframes flicker {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-  60% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 0.9;
-  }
-  80% {
-    opacity: 1;
-  }
-}
-
 @keyframes heartbeat {
   0%, 100% {
     opacity: 1;
@@ -318,29 +399,25 @@ body {
   display: none !important;
 }
 
-/* Our language switcher (GoogleTranslate.tsx) */
-.mm-lang-select {
-  background: transparent;
-  border: 1px solid rgba(220, 38, 38, 0.3);
-  color: #d4d4d4;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 4px 8px;
-  border-radius: 4px;
-  outline: none;
-  cursor: pointer;
-  font-family: inherit;
+/* Our language switcher menu (GoogleTranslate.tsx): drops in from the button */
+.mm-lang-menu {
+  transform-origin: top right;
+  animation: mm-lang-in 160ms ease-out;
 }
 
-.mm-lang-select:hover,
-.mm-lang-select:focus-visible {
-  border-color: rgba(220, 38, 38, 0.6);
+@keyframes mm-lang-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
 }
 
-.mm-lang-select option {
-  background: #1a1a2e;
-  color: #d4d4d4;
+/* Mobile navigation panel (Navigation.tsx) */
+.mm-mobile-menu {
+  animation: mm-lang-in 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-lang-menu,
+  .mm-mobile-menu { animation: none; }
 }
 
 /* Google's own widget: loaded (needed to apply translations) but never shown */
@@ -408,16 +485,6 @@ body {
   100% { transform: translate(0, 0); }
 }
 
-/* Flickering neon on hover (logo) */
-.flicker-on-hover:hover {
-  animation: flicker 1.4s linear 1;
-}
-
-@keyframes flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(220, 38, 38, 0.6); }
-  20%, 24%, 55% { opacity: 0.35; text-shadow: none; }
-}
-
 /* Cards rise into view while scrolling (browsers with scroll-driven animations;
    others simply show the cards). Uses the "translate" property so it does not
    fight the hover lift, which uses "transform". */
@@ -436,7 +503,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .film-grain,
-  .flicker-on-hover:hover,
   .reveal {
     animation: none;
   }

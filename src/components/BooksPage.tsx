@@ -2,6 +2,8 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import type { Book } from '@/payload-types'
 import PosterFrame from '@/components/PosterFrame'
+import TitleDivider from '@/components/TitleDivider'
+import TwoToneTitle from '@/components/TwoToneTitle'
 
 const PLATFORM_LABELS: Record<string, string> = {
   amazon: 'Acheter sur Amazon',
@@ -9,7 +11,7 @@ const PLATFORM_LABELS: Record<string, string> = {
   cultura: 'Acheter sur Cultura',
 }
 
-const linkLabel = (link: NonNullable<Book['purchaseLinks']>[number]) =>
+export const linkLabel = (link: NonNullable<Book['purchaseLinks']>[number]) =>
   link.platform === 'other' ? link.customLabel || 'Acheter' : PLATFORM_LABELS[link.platform] || link.platform
 
 const year = (book: Book) => (book.publicationDate ? new Date(book.publicationDate).getFullYear() : null)
@@ -43,8 +45,9 @@ export default async function BooksPage() {
 
       <section className="relative mb-16">
         <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-6xl md:text-7xl font-light text-text-primary neo-gothic-title text-center drop-shadow-[0_0_30px_rgba(220,38,38,0.3)] oozing-divider">
-            Livres
+          <h1 className="text-6xl md:text-7xl font-light text-text-primary neo-gothic-title text-center drop-shadow-[0_0_30px_rgba(220,38,38,0.3)] oozing-divider has-motif">
+            <TwoToneTitle text="Les livres" />
+            <TitleDivider motif="web" />
           </h1>
         </div>
       </section>

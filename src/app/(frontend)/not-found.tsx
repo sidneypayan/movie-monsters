@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import TwoToneTitle from '@/components/TwoToneTitle'
 
 export const metadata: Metadata = {
   title: 'Page introuvable',
@@ -14,7 +15,7 @@ export default function NotFound() {
           404
         </p>
         <h1 className="text-3xl md:text-4xl font-light text-text-primary neo-gothic-title mb-6">
-          Cette page s&apos;est évanouie dans la brume…
+          <TwoToneTitle text="Cette page s’est évanouie dans la brume…" />
         </h1>
         <p className="text-lg text-text-secondary font-light mb-10">
           Le monstre que vous cherchez n&apos;habite plus ici, ou n&apos;a jamais existé.

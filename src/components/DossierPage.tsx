@@ -6,11 +6,14 @@ import PostHeader from '@/components/PostHeader'
 import PostNav from '@/components/PostNav'
 import { readingTimeMinutes } from '@/lib/readingTime'
 import { SITE_URL } from '@/lib/seo'
+import { excerptRepeatsContent } from '@/lib/text'
 import ShareButtons from '@/components/ShareButtons'
+import ReadingProgress from '@/components/ReadingProgress'
 import PreviewBanner from '@/components/PreviewBanner'
 import RefreshRouteOnSave from '@/components/RefreshRouteOnSave'
 import ArticleCard from '@/components/ArticleCard'
 import type { Dossier } from '@/payload-types'
+import TwoToneTitle from '@/components/TwoToneTitle'
 
 interface DossierPageProps {
   slug: string
@@ -67,11 +70,12 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
 
   return (
     <article className="bg-dark-bg min-h-screen">
+      <ReadingProgress />
       {isPreview && <PreviewBanner />}
       {isPreview && <RefreshRouteOnSave />}
       <PostHeader
         title={dossier.title}
-        excerpt={dossier.excerpt}
+        excerpt={excerptRepeatsContent(dossier.excerpt, dossier.content) ? null : dossier.excerpt}
         publishedDate={dossier.publishedDate}
         readingTime={readingTimeMinutes(dossier.content)}
         authorName={author?.name}
@@ -120,9 +124,9 @@ export default async function DossierPage({ slug, isPreview }: DossierPageProps)
           <div className="container mx-auto px-4 relative z-10">
             <div className="mb-10 md:mb-16 max-w-4xl mx-auto">
               <h2 className="text-4xl md:text-5xl font-light text-text-primary neo-gothic-title mb-6 text-center">
-                {category ? <>Dans la même catégorie<span className="block mt-3 font-display text-lg md:text-xl tracking-[0.2em] text-accent-red-light">{category.name}</span></> : 'Dossiers similaires'}
+                {category ? <><TwoToneTitle text="Dans la même catégorie" /><span className="block mt-3 font-display text-lg md:text-xl tracking-[0.2em] text-accent-red-light">{category.name}</span></> : <TwoToneTitle text="Dossiers similaires" />}
               </h2>
-              <div className="w-32 h-0.5 bg-gradient-to-r from-transparent via-accent-purple to-transparent mx-auto rounded-full" />
+              <div className="w-32 h-0.5 bg-gradient-to-r from-transparent via-accent-red to-transparent mx-auto rounded-full" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">

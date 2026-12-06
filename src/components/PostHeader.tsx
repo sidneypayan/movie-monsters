@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Category, Media } from '@/payload-types'
 import PosterFrame from '@/components/PosterFrame'
+import { HEADER_EXCERPT_MAX, truncateText } from '@/lib/text'
 
 interface PostHeaderProps {
   title: string
@@ -27,7 +28,7 @@ export default function PostHeader({ title, excerpt, publishedDate, authorName, 
       {category && (
         <Link
           href={`/category/${category.slug}`}
-          className="inline-block px-4 py-2 bg-accent-purple/20 backdrop-blur-sm text-accent-purple-light border border-accent-purple/30 rounded-full mb-6 hover:bg-accent-purple/30 transition-all duration-300 text-sm uppercase tracking-[0.15em] font-display"
+          className="inline-block px-4 py-2 bg-accent-red/20 backdrop-blur-sm text-accent-red-light border border-accent-red/30 rounded-full mb-6 hover:bg-accent-red/30 transition-all duration-300 text-sm uppercase tracking-[0.15em] font-display"
         >
           {category.name}
         </Link>
@@ -36,7 +37,7 @@ export default function PostHeader({ title, excerpt, publishedDate, authorName, 
         {title}
       </h1>
       {excerpt && (
-        <p className="text-xl md:text-2xl text-text-secondary mb-8 font-serif italic leading-relaxed">{excerpt}</p>
+        <p className="text-xl md:text-2xl text-text-secondary mb-8 font-serif italic leading-relaxed">{truncateText(excerpt, HEADER_EXCERPT_MAX)}</p>
       )}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-text-muted text-sm uppercase tracking-wider font-light">
         {publishedDate && (
@@ -59,7 +60,7 @@ export default function PostHeader({ title, excerpt, publishedDate, authorName, 
             alt={image.alt || title}
             priority
             sizes="(min-width: 768px) 40vw, 100vw"
-            className="aspect-[2/3] w-full max-w-sm mx-auto md:max-w-none rounded-2xl border border-accent-purple/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] md:order-none order-2"
+            className="aspect-[2/3] w-full max-w-sm mx-auto md:max-w-none rounded-2xl border border-accent-red/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] md:order-none order-2"
           />
           {text}
         </div>
@@ -79,7 +80,7 @@ export default function PostHeader({ title, excerpt, publishedDate, authorName, 
             height={image.height || 1000}
             priority
             sizes="(min-width: 1024px) 1024px, 100vw"
-            className="w-full h-auto max-h-[80vh] object-contain rounded-2xl border border-accent-purple/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]"
+            className="w-full h-auto max-h-[80vh] object-contain rounded-2xl border border-accent-red/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]"
           />
         </div>
       )}

@@ -1,34 +1,41 @@
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import Image from 'next/image'
 import ArticleCard from '@/components/ArticleCard'
 import type { Article } from '@/payload-types'
-import Image from 'next/image'
+import { articleCount, categoryDescription } from '@/lib/text'
+import TitleDivider from '@/components/TitleDivider'
+import TwoToneTitle from '@/components/TwoToneTitle'
 
 interface CategoryPageProps {
   slug: string
 }
 
+const chipClass = (active: boolean) =>
+  `px-4 py-2 rounded-full border font-display text-xs uppercase tracking-[0.15em] transition-colors ${
+    active
+      ? 'bg-accent-red/20 border-accent-red text-text-primary'
+      : 'border-dark-border text-text-secondary hover:border-accent-red/60 hover:text-text-primary'
+  }`
+
 export default async function CategoryPage({ slug }: CategoryPageProps) {
   const payload = await getPayload({ config })
 
-  // Fetch the category
   const { docs: categories } = await payload.find({
     collection: 'categories',
-    where: {
-      slug: { equals: slug },
-    },
     locale: 'fr',
-    limit: 1,
+    sort: 'order',
+    limit: 100,
+    depth: 1,
   })
 
-  const category = categories[0]
-
+  const category = categories.find((c) => c.slug === slug)
   if (!category) {
     notFound()
   }
 
-  // Fetch articles in this category
   const { docs: articles } = await payload.find({
     collection: 'articles',
     where: {
@@ -37,37 +44,26 @@ export default async function CategoryPage({ slug }: CategoryPageProps) {
     },
     locale: 'fr',
     sort: '-publishedDate',
-    limit: 50,
+    limit: 200,
   })
 
-  const featuredImage = typeof category.featuredImage === 'object' && category.featuredImage !== null
-    ? category.featuredImage
-    : null
-
-  const articleCountText = articles.length === 0
-    ? '0 article(s)'
-    : articles.length === 1
-    ? '1 article(s)'
-    : `${articles.length} article(s)`
+  const featuredImage =
+    typeof category.featuredImage === 'object' && category.featuredImage !== null ? category.featuredImage : null
+  const description = categoryDescription(category.description)
 
   return (
-    <div className="bg-dark-bg min-h-screen">
-      {/* Organic gradient blobs */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-gothic-purple/20 to-transparent blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-tl from-gothic-crimson/15 to-transparent blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-accent-purple/5 blur-2xl" />
-      </div>
-
-      {/* Category Hero */}
-      <section className="relative pt-32 pb-20">
-        {featuredImage && featuredImage.url && (
+    <div className="bg-dark-bg min-h-screen pb-20">
+      {/* Header: same layout as the other list pages, with the category image as a faint backdrop */}
+      <section className="relative pt-32 pb-12">
+        {featuredImage?.url && (
           <>
             <div className="absolute inset-0 z-0">
               <Image
                 src={featuredImage.url}
-                alt={featuredImage.alt || category.name || ''}
+                alt=""
                 fill
+                priority
+                sizes="100vw"
                 className="object-cover opacity-20 grayscale"
               />
             </div>
@@ -75,43 +71,58 @@ export default async function CategoryPage({ slug }: CategoryPageProps) {
           </>
         )}
         <div className="container mx-auto px-4 relative z-10 max-w-4xl text-center">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light mb-6 text-text-primary neo-gothic-title leading-tight">
-            {category.name}
+          <h1 className="text-5xl md:text-6xl font-light text-text-primary neo-gothic-title mb-6 drop-shadow-[0_0_25px_rgba(220,38,38,0.25)] oozing-divider has-motif">
+            <TwoToneTitle text={category.name ?? ''} />
+            <TitleDivider motif="claw" />
           </h1>
-          <div className="w-32 h-0.5 bg-gradient-to-r from-transparent via-accent-purple to-transparent mx-auto rounded-full mb-8" />
-          {category.description && (
-            <p className="text-xl text-text-secondary max-w-3xl mx-auto font-light leading-relaxed mb-6">
-              {category.description}
-            </p>
+          {description && (
+            <p className="max-w-2xl mx-auto font-serif italic text-lg text-text-secondary mt-4 mb-4">{description}</p>
           )}
-          <div className="text-text-muted text-sm uppercase tracking-wider font-light">
-            {articleCountText}
+          <p className="text-text-muted text-sm uppercase tracking-wider mt-4">
+            {articles.length > 0 ? articleCount(articles.length) : 'Bientôt'}
+          </p>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 relative z-10">
+        {/* Switch to another category, or see everything */}
+        <nav aria-label="Autres catégories" className="max-w-6xl mx-auto mb-12 flex flex-wrap justify-center gap-2">
+          <Link href="/articles" className={chipClass(false)}>
+            {'Toutes'}
+          </Link>
+          {categories.map((c) => (
+            <Link
+              key={c.id}
+              href={`/category/${c.slug}`}
+              aria-current={c.id === category.id ? 'page' : undefined}
+              className={chipClass(c.id === category.id)}
+            >
+              {c.name}
+            </Link>
+          ))}
+        </nav>
+
+        {articles.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {articles.map((article) => (
+              <ArticleCard key={article.id} article={article as Article} />
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* Articles Grid */}
-      <section className="py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gothic-purple/10 to-transparent" />
-
-        <div className="container mx-auto px-4 relative z-10">
-          {articles.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {articles.map((article) => (
-                <ArticleCard key={article.id} article={article as Article} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-20 max-w-2xl mx-auto">
-              <div className="bg-dark-elevated/50 backdrop-blur-sm rounded-3xl p-12 border border-gothic-purple-light">
-                <p className="text-xl text-text-secondary font-light">
-                  {"Aucun article dans cette cat\u00E9gorie pour le moment."}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+        ) : (
+          <div className="max-w-xl mx-auto text-center rounded-3xl border border-accent-red/20 bg-dark-elevated/60 backdrop-blur-sm px-8 py-14">
+            <p className="neo-gothic-title text-3xl text-text-primary mb-4"><TwoToneTitle text="Rien ne rôde ici… pour l’instant" /></p>
+            <p className="font-serif text-text-secondary mb-8">
+              {'Les premiers articles de cette catégorie arrivent bientôt.'}
+            </p>
+            <Link
+              href="/articles"
+              className="inline-flex items-center gap-2 font-display uppercase tracking-[0.2em] text-sm text-text-primary border-b border-accent-red/60 pb-1 hover:text-accent-red-light transition-colors"
+            >
+              {'Voir tous les articles'} <span aria-hidden>{'→'}</span>
+            </Link>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

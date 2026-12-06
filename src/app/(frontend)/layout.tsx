@@ -1,5 +1,6 @@
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import BackToTop from '@/components/BackToTop'
 import VintagePostersBackground from '@/components/VintagePostersBackground'
 import { Analytics } from '@vercel/analytics/react'
 import { Creepster, Lora, Oswald } from 'next/font/google'
@@ -67,6 +68,7 @@ export default async function FrontendLayout({
         <Navigation />
         {children}
         <Footer />
+        <BackToTop />
       </body>
     </html>
   )

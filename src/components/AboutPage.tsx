@@ -2,6 +2,8 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import Image from 'next/image'
 import RichText from '@/components/RichText'
+import TitleDivider from '@/components/TitleDivider'
+import TwoToneTitle from '@/components/TwoToneTitle'
 
 export default async function AboutPage() {
   const payload = await getPayload({ config })
@@ -29,14 +31,14 @@ export default async function AboutPage() {
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-gothic-purple/20 to-transparent blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-tl from-gothic-crimson/15 to-transparent blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-accent-purple/5 blur-2xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-accent-red/5 blur-2xl" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Hero Image Section */}
         {authorPhoto && authorPhoto.url && (
           <div className="max-w-6xl mx-auto mb-16">
-            <div className="relative aspect-video rounded-3xl overflow-hidden border border-accent-purple/30 shadow-2xl bg-dark-bg">
+            <div className="relative aspect-video rounded-3xl overflow-hidden border border-accent-red/30 shadow-2xl bg-dark-bg">
               <Image
                 src={authorPhoto.url}
                 alt={biography.authorName || 'Author'}
@@ -62,7 +64,7 @@ export default async function AboutPage() {
         {/* Main Content */}
         <div className="max-w-4xl mx-auto space-y-12">
           {/* Author Bio Section */}
-          <div className="bg-dark-elevated/50 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-gothic-purple-light relative overflow-hidden">
+          <div className="bg-dark-elevated/50 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-accent-red/20 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-gothic-purple/10 via-transparent to-gothic-crimson/10" />
 
             <div className="relative z-10">
@@ -79,7 +81,7 @@ export default async function AboutPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-dark-bg border border-accent-purple/30 text-text-primary rounded-full hover:border-accent-purple hover:bg-accent-purple/10 transition-all duration-300 text-sm uppercase tracking-wider font-light"
+                      className="px-4 py-2 bg-dark-bg border border-accent-red/30 text-text-primary rounded-full hover:border-accent-red hover:bg-accent-red/10 transition-all duration-300 text-sm uppercase tracking-wider font-light"
                     >
                       <span className="mr-2">{platformIcons[link.platform] || '\u2192'}</span>
                       <span>{link.platform}</span>
@@ -95,8 +97,9 @@ export default async function AboutPage() {
             <div className="absolute inset-0 bg-gradient-to-br from-gothic-crimson/10 via-transparent to-gothic-purple/10" />
 
             <div className="relative z-10">
-              <h2 className="text-4xl md:text-5xl font-light mb-8 text-text-primary text-center neo-gothic-title">
-                Movie Monsters
+              <h2 className="text-4xl md:text-5xl font-light mb-8 text-text-primary text-center neo-gothic-title oozing-divider has-motif">
+                <span translate="no" className="notranslate"><TwoToneTitle text="Movie Monsters" /></span>
+                <TitleDivider motif="bat" />
               </h2>
 
               <div className="space-y-6 text-base md:text-lg leading-relaxed text-text-secondary font-light">
@@ -108,7 +111,7 @@ export default async function AboutPage() {
                   {"Nous c\u00E9l\u00E9brons les films classiques qui ont d\u00E9fini le genre, des monstres Universal aux chefs-d\u2019\u0153uvre de la Hammer."}
                 </p>
 
-                <div className="border-l-2 border-accent-red pl-6 py-4 my-8 italic bg-accent-purple/5 rounded-r-xl">
+                <div className="border-l-2 border-accent-red pl-6 py-4 my-8 italic bg-accent-red/5 rounded-r-xl">
                   <p className="text-text-primary font-light">
                     {"Le cin\u00E9ma fantastique nous rappelle que la magie existe encore"}
                   </p>

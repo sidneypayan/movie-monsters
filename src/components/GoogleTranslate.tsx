@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import ThemedSelect from '@/components/ThemedSelect'
 
 declare global {
   interface Window {
@@ -56,7 +57,7 @@ function writeLangCookie(lang: string | null) {
  *
  * Google's own dropdown is unreliable: after choosing "Français" to go back, the next
  * language choice is swallowed (the page is first "restored", a second click is needed).
- * Instead, our own <select> sets the `googtrans` cookie and reloads; Google's widget
+ * Instead, our own menu sets the `googtrans` cookie and reloads; Google's widget
  * (loaded but hidden) applies the translation on page load.
  */
 export default function GoogleTranslate() {
@@ -89,31 +90,36 @@ export default function GoogleTranslate() {
     document.body.appendChild(script)
   }, [])
 
-  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const next = event.target.value
-    if (next === lang) return
+  const choose = (next: string) => {
     setLang(next)
     writeLangCookie(next === SOURCE_LANG ? null : next)
     window.location.reload()
   }
 
+  const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0]
+
   return (
-    <>
-      <select
+    <div className="notranslate" translate="no">
+      <ThemedSelect
+        options={LANGUAGES.map((l) => ({ value: l.code, label: l.label, hint: l.code, lang: l.code }))}
         value={lang}
-        onChange={handleChange}
-        aria-label="Langue / Language"
-        translate="no"
-        className="notranslate mm-lang-select"
-      >
-        {LANGUAGES.map((l) => (
-          <option key={l.code} value={l.code}>
-            {l.label}
-          </option>
-        ))}
-      </select>
+        onChange={choose}
+        ariaLabel={`Langue : ${current.label}`}
+        menuLabel="Choisir la langue"
+        title="Langue / Language"
+        footer="Traduction automatique"
+        button={
+          <>
+            <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+            </svg>
+            <span>{current.code}</span>
+          </>
+        }
+      />
       {/* Google's widget must exist for translations to apply, but its own dropdown stays hidden */}
       <div id="google_translate_element" aria-hidden="true" className="mm-gt-hidden" />
-    </>
+    </div>
   )
 }

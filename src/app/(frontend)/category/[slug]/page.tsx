@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import type { Metadata } from 'next'
 import { asMedia, socialImage } from '@/lib/seo'
+import { categoryDescription } from '@/lib/text'
 
 // Revalidate every 60 seconds - ISR for dynamic content
 export const revalidate = 60
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: CategoryPageRouteProps): Prom
 
   const title = category.name
   const description =
-    category.description || `Tous les articles de la catégorie « ${category.name} » sur Movie Monsters.`
+    categoryDescription(category.description) || `Tous les articles de la catégorie « ${category.name} » sur Movie Monsters.`
   const image = socialImage(asMedia(category.featuredImage))
   const path = `/category/${slug}`
 
